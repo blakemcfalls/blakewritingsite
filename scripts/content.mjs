@@ -144,6 +144,8 @@ export function loadArticles({ includeDrafts = false } = {}) {
         topics,
         featured: data.featured === true,
         draft,
+        form: data.form ? String(data.form) : '',
+        pages: data.length ? String(data.length) : '',
         publication: data.publication ? String(data.publication) : '',
         sourceUrl: data.source_url ? String(data.source_url) : '',
         pdf: data.pdf ? String(data.pdf) : '',
