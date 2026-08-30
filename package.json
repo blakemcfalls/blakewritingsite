@@ -1,0 +1,15 @@
+{
+  "name": "blakewritingsite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal writing site for Blake McFalls — nuclear weapons, deterrence, and defense policy.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:drafts": "node scripts/build.mjs --drafts",
+    "new": "node scripts/new.mjs",
+    "dev": "node scripts/build.mjs --drafts && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
