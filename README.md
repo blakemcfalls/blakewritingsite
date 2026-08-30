@@ -127,6 +127,11 @@ Put the domain in `content/CNAME` (one line), set `basePath` to `""`, update
 ## Deployment
 
 `.github/workflows/deploy.yml` builds on every push and publishes to GitHub
-Pages from the repository's default branch. Enable it once under
-**Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to
-other branches and pull requests run the build as a check without deploying.
+Pages from the repository's default branch; the first run turns Pages on
+itself. Pushes to other branches and pull requests run the build as a check
+without deploying.
+
+The published URL follows the default branch. While it is
+`claude/writing-platform-website-sa3nji` the site is live at
+<https://blakemcfalls.github.io/blakewritingsite/> — the same URL it keeps
+after that branch is merged into `main`.

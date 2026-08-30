@@ -29,6 +29,9 @@ jobs:
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on the first time this runs, so no manual setup step.
+          enablement: true
       - name: Upload artifact
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         uses: actions/upload-pages-artifact@v3
