@@ -127,9 +127,13 @@ Put the domain in `content/CNAME` (one line), set `basePath` to `""`, update
 ## Deployment
 
 `.github/workflows/deploy.yml` builds on every push and publishes to GitHub
-Pages from the repository's default branch; the first run turns Pages on
-itself. Pushes to other branches and pull requests run the build as a check
-without deploying.
+Pages from the repository's default branch. Pushes to other branches and pull
+requests run the build as a check without deploying.
+
+**One-time setup:** turn Pages on under **Settings → Pages → Build and
+deployment → Source: GitHub Actions**. Until that is done the workflow builds
+successfully and logs a warning instead of deploying — a workflow token is not
+allowed to create the Pages site itself.
 
 The published URL follows the default branch. While it is
 `claude/writing-platform-website-sa3nji` the site is live at
