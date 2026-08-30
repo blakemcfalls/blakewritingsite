@@ -126,7 +126,7 @@ Put the domain in `content/CNAME` (one line), set `basePath` to `""`, update
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes to
-GitHub Pages. Enable it once under **Settings → Pages → Build and deployment →
-Source: GitHub Actions**. Pull requests run the build as a check without
-deploying.
+`.github/workflows/deploy.yml` builds on every push and publishes to GitHub
+Pages from the repository's default branch. Enable it once under
+**Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to
+other branches and pull requests run the build as a check without deploying.
