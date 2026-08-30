@@ -39,6 +39,8 @@ is a copyable version with all of them.
 | Field | What it does |
 |---|---|
 | `title` | The headline. Wrap in quotes if it contains a colon. |
+| `form` | What kind of piece it is — "Research paper", "Essay". Shown as a tag in the index. |
+| `length` | Extent for the index's Length column, e.g. "36 pages". Falls back to reading time. |
 | `subtitle` | Second line under the title, on the article page only. |
 | `summary` | Blurb used on the home page, the archive, RSS, and link previews. |
 | `date` | `YYYY-MM-DD`. Also sets sort order. |
@@ -91,12 +93,17 @@ There are no dependencies to install. Node 18 or newer.
 
 ```
 content/
-  site.json            name, headline, nav, links, base path
+  site.json            name, headline, nav, links, hero plate, base path
   articles/*.md        one file per piece (files starting with _ are ignored)
   pages/about.md       standalone pages; each becomes /<filename>/
 assets/
-  css/style.css        all styling
-  js/site.js           theme toggle, mobile nav, archive filter, contents tracking
+  css/industry.css     the Industry design system: tokens and components
+  css/industry-readme.md  how that system is meant to be used
+  css/fonts.css        @font-face for the self-hosted Barlow families
+  css/style.css        the site layer — layout, hero, index, reading view
+  js/site.js           theme, nav, filters, reading progress, contents, footnote cards
+  fonts/*.woff2        Barlow and Barlow Condensed, latin and latin-ext
+  files/*.pdf          PDFs linked from articles
   img/favicon.svg
 scripts/
   build.mjs            generates dist/
@@ -107,10 +114,34 @@ scripts/
   serve.mjs            local preview server
 ```
 
+## Design
+
+The site is built on **Industry**, a wireframe design system: steel blue on a
+light technical ground, Barlow Condensed headings over Barlow, square corners,
+hairline frames with `+` registration marks, and photographs duotoned into the
+accent. `assets/css/industry.css` holds its tokens and components and is the
+source of truth for the look — retune the variables at the top of that file to
+change the palette or type, and read `assets/css/industry-readme.md` before
+adding components. `assets/css/style.css` is the site layer on top of it and
+should take every color, font and shadow from those tokens rather than
+introducing its own.
+
+The fonts are self-hosted in `assets/fonts/`, so the site makes no third-party
+requests at all.
+
+### The hero plate
+
+The homepage hero is a drawn steel plate by default. To use a photograph, set
+`heroImage` in `content/site.json` to a path under `assets/img/`, with
+`heroImageAlt` and an optional `heroCaption` (rendered in brackets in the
+corner, in the manner of an archival plate caption). The image is duotoned into
+the accent automatically.
+
 ## Configuration
 
-`content/site.json` holds the name, headline, tagline, intro paragraph, nav,
-and outbound links. Two fields matter for deployment:
+`content/site.json` holds the name, wordmark, headline, tagline, intro
+paragraph, nav, hero plate, and outbound links. Two fields matter for
+deployment:
 
 - `basePath` — `/blakewritingsite` for a GitHub Pages project site. Set it to
   `""` when using a custom domain.

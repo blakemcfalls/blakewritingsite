@@ -109,11 +109,8 @@ const urls = [{ path: '/' }, { path: '/writing/' }, { path: '/topics/' }];
 
 const listed = articles.filter((a) => !a.draft);
 const featured = listed.find((a) => a.featured) || listed[0] || null;
-const recent = listed.filter((a) => a !== featured).slice(0, 4);
 
-written.push(
-  write('index.html', homePage(site, { featured, recent, topics, total: listed.length }))
-);
+written.push(write('index.html', homePage(site, { articles: listed, topics, featured })));
 written.push(write('writing/index.html', writingPage(site, articles, topics)));
 written.push(write('topics/index.html', topicsPage(site, topics)));
 

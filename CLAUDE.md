@@ -35,8 +35,18 @@ and never fabricate a citation, a publication name, or a date.
 - Markdown features live in `scripts/markdown.mjs`. If a piece needs something
   the renderer does not handle, add it there rather than embedding raw HTML in
   the content file.
-- `assets/css/style.css` is the whole design system: tokens at the top, then
-  layout, components, and prose. Both light and dark palettes must stay in sync —
-  a token defined only in one is a bug.
+- The look comes from the Industry design system in `assets/css/industry.css` —
+  steel blue on a light ground, Barlow Condensed over Barlow, square corners,
+  hairline frames with `+` registration marks. Read
+  `assets/css/industry-readme.md` before touching design: take every color,
+  font, radius and shadow from its `var(--color-*)` / `var(--font-*)` tokens,
+  never a raw hex; frame cards, figures and primary buttons with `.blueprint`
+  plus four `<i class="corner …">` marks; do not round anything or give cards a
+  fill. Retune the theme by editing the tokens at the top of that file.
+- `assets/css/style.css` is the site layer only — layout, hero, index table,
+  reading view. The dark theme there is the system's own inversion (the accent's
+  deep step as ground, type reversed to paper); both palettes must stay in sync.
+- Fonts are self-hosted in `assets/fonts/`. The site makes no third-party
+  requests; keep it that way.
 - Check work by building and, when the change is visual, screenshotting the
   result (Chromium and Playwright are available; serve with `npm run serve`).

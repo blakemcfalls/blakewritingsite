@@ -1,22 +1,40 @@
 {
   "name": "Blake McFalls",
+  "wordmark": "BLAKE McFALLS",
   "role": "Nuclear Weapons Researcher",
+  "eyebrow": "Nuclear weapons · Strategy · Defense policy",
   "headline": "Aspiring Polymath · Nuclear Weapons Researcher · National Extemporaneous Speaker · Published Academic Writer",
-  "tagline": "Writing on nuclear weapons, deterrence, and the defense policy that surrounds them.",
-  "description": "Essays and research by Blake McFalls on nuclear weapons, deterrence, arms control, and defense policy.",
+  "tagline": "Research and essays on nuclear weapons, strategy, and defense policy.",
+  "description": "Research and essays by Blake McFalls on nuclear weapons, deterrence, arms control, and the machinery of defense decisions.",
+  "intro": "I write about how nuclear weapons actually get built — the rivalries, the budgets, and the doctrines invented after the fact to explain them.",
+  "contactNote": "For citations, questions, speaking, or an argument worth having in writing.",
   "location": "Winter Park, Florida",
   "url": "https://blakemcfalls.github.io/blakewritingsite",
   "basePath": "/blakewritingsite",
   "language": "en",
   "email": "",
+  "heroImage": "",
+  "heroImageAlt": "",
+  "heroCaption": "",
   "links": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/blake-mcfalls-a21a69262/" }
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/blake-mcfalls-a21a69262/"
+    }
   ],
-  "intro": "I write about the weapons that decide how wars end before they start — warhead design and stockpile stewardship, deterrence theory, arms control, and the institutions that carry all of it. This is where that work lives.",
   "nav": [
-    { "label": "Writing", "href": "/writing/" },
-    { "label": "Topics", "href": "/topics/" },
-    { "label": "About", "href": "/about/" }
+    {
+      "label": "Writing",
+      "href": "/writing/"
+    },
+    {
+      "label": "Topics",
+      "href": "/topics/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
   ],
   "footerNote": "Views expressed here are my own."
 }
